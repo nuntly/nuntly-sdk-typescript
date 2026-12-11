@@ -43,20 +43,4 @@ export interface TemplateVersionResponse {
 }
 
 /** A single item from TemplateVersionsResponse. */
-export interface TemplateVersionsResponseItem {
-  /** The id of the content version. */
-  id: string;
-  /** The id of the template. */
-  templateId: string;
-  /** The lifecycle state of the content version. */
-  status: 'draft' | 'active' | (string & {});
-  subject: string;
-  /** Date at which this version was published. */
-  publishedAt?: string;
-  /** Date at which the object was created (ISO 8601 format) */
-  createdAt: string;
-  /** Date at which the object was updated (ISO 8601 format) */
-  updatedAt: string;
-  /** The declared variables. */
-  variables?: Array<VariableDeclaration>;
-}
+export interface TemplateVersionsResponseItem extends TemplateVersionResponse {}

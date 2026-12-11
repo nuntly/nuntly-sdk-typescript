@@ -29,7 +29,7 @@ export class Templates extends Resource {
   }
 
   /**
-   * Create a template.
+   * Creates a template for a broadcast or a transactional email, with a name and an optional alias. Write its content as versions, then publish one.
    *
    * POST /templates
    * @param body - CreateTemplateRequest
@@ -47,7 +47,7 @@ export class Templates extends Resource {
   }
 
   /**
-   * Delete a template and its versions.
+   * Deletes a template and all its versions. Refused once any broadcast, sent ones included, uses the template or one of its versions.
    *
    * DELETE /templates/{templateId}
    * @param templateId - string
@@ -65,7 +65,7 @@ export class Templates extends Resource {
   }
 
   /**
-   * List the organization templates.
+   * Lists the templates of your organization, newest first, with their name, type, alias and whether a version has been published yet.
    *
    * GET /templates
    * @param query - CursorPageParams
@@ -84,7 +84,7 @@ export class Templates extends Resource {
   }
 
   /**
-   * Retrieve one template.
+   * Retrieves a template with its name, its type, broadcast or transactional, its optional alias, and whether a version has been published yet.
    *
    * GET /templates/{templateId}
    * @param templateId - string
@@ -102,7 +102,7 @@ export class Templates extends Resource {
   }
 
   /**
-   * Rename a template.
+   * Renames a template, or sets, changes or removes the alias you use to send it. An alias already used by another template is refused.
    *
    * PATCH /templates/{templateId}
    * @param templateId - string

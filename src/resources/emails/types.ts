@@ -46,7 +46,9 @@ export interface CreateEmailRequest {
   /** The email address where replies should be sent. If a recipient replies, the response will go to this address instead of the sender's email address */
   replyTo?: Array<string> | string;
   /** The subject of the e-mail */
-  subject: string;
+  subject?: string;
+  /** The id or the alias of a transactional template to send. The subject then becomes optional. */
+  template?: string;
   /** The plaintext version of the email */
   text?: string;
   /** The HTML version of the email */
@@ -66,14 +68,14 @@ export interface CreateEmailRequest {
 export interface CreateEmailResponse {
   /** The id of the email */
   id: string;
-  /** The status of the email. */
+  /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
   status: EmailStatus | (string & {});
 }
 
 export interface DeleteEmailResponse {
   /** The id of the email */
   id: string;
-  /** The status of the email. */
+  /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
   status: EmailStatus | (string & {});
 }
 
@@ -189,7 +191,7 @@ export interface EmailResponse {
   cc?: Array<string> | string;
   /** The blind carbon copy recipient(s) of the email */
   bcc?: Array<string> | string;
-  /** The status of the email. */
+  /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
   status: EmailStatus | (string & {});
   /** May provide more informations about the status */
   statusReason?: Record<string, unknown>;
@@ -214,6 +216,10 @@ export interface EmailResponse {
   variables?: Record<string, string | number | boolean | null>;
   /** The date at which the email is scheduled to be sent */
   scheduledAt?: string;
+  /** The template the email was sent from */
+  templateId?: string;
+  /** The template content version the email was sent from */
+  templateVersionId?: string;
   /** Date at which the object was created (ISO 8601 format) */
   createdAt: string;
 }
@@ -235,7 +241,7 @@ export interface EmailsResponseItem {
   to: Array<string> | string;
   /** The subject of the e-mail */
   subject: string;
-  /** The status of the email. */
+  /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
   status: EmailStatus | (string & {});
   /** Date at which the object was created (ISO 8601 format) */
   createdAt: string;

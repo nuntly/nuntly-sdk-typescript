@@ -7,7 +7,7 @@ import type { SegmentMembersResponseItem } from '../../types.js';
  */
 export class SegmentsMembers extends Resource {
   /**
-   * List the members of a segment.
+   * Lists the contacts in a segment, most recently added first. These are the contacts a broadcast sent to this segment will reach.
    *
    * GET /segments/{segmentId}/members
    * @param segmentId - string

@@ -21,16 +21,7 @@ export interface TopicResponse {
 }
 
 /** A single item from TopicsResponse. */
-export interface TopicsResponseItem {
-  /** The id of the topic. */
-  id: string;
-  /** A name for the topic, shown to your team. Stored lowercased and trimmed. */
-  name: string;
-  /** Date at which the object was created (ISO 8601 format) */
-  createdAt: string;
-  /** Date at which the object was updated (ISO 8601 format) */
-  updatedAt: string;
-}
+export interface TopicsResponseItem extends TopicResponse {}
 
 /**
  * @example

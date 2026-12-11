@@ -11,6 +11,7 @@ Complete reference for `@nuntly/sdk`.
   - [broadcasts.recipients](#broadcastsrecipients)
 - [contactProperties](#contactproperties)
 - [contacts](#contacts)
+  - [contacts.imports](#contactsimports)
   - [contacts.segments](#contactssegments)
   - [contacts.topics](#contactstopics)
 - [domains](#domains)
@@ -197,7 +198,7 @@ Updates the name of an API key, enables or disables it, or changes its access le
 
 ### `broadcasts.create(body: CreateBroadcastRequest, options?: IdempotentRequestOptions)`
 
-Create a broadcast for your contacts.
+Creates a draft broadcast to email your contacts: pick a sender on a verified domain, a template, a subject and an audience. Nothing is sent yet.
 
 - **HTTP**: `POST /broadcasts`
 - **Returns**: `BroadcastResponse`
@@ -238,7 +239,7 @@ Create a broadcast for your contacts.
 
 ### `broadcasts.delete(broadcastId: string, options?: RequestOptions)`
 
-Delete a draft, scheduled, or failed broadcast.
+Deletes a draft, scheduled or failed broadcast. A broadcast that is sending or already sent stays in your history and cannot be deleted.
 
 - **HTTP**: `DELETE /broadcasts/{broadcastId}`
 - **Returns**: `IdResponse`
@@ -251,7 +252,7 @@ Delete a draft, scheduled, or failed broadcast.
 
 ### `broadcasts.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization broadcasts.
+Lists your broadcasts, newest first, to follow what is still a draft, what is scheduled, what is sending and what has already been sent.
 
 - **HTTP**: `GET /broadcasts`
 - **Returns**: `CursorPage<BroadcastsResponseItem>`
@@ -280,7 +281,7 @@ List the organization broadcasts.
 
 ### `broadcasts.retrieve(broadcastId: string, options?: RequestOptions)`
 
-Retrieve a broadcast and its status.
+Retrieves a broadcast to check where it stands: its status and since when, its sender, subject, template, audience and personalization values.
 
 - **HTTP**: `GET /broadcasts/{broadcastId}`
 - **Returns**: `BroadcastResponse`
@@ -308,7 +309,7 @@ Retrieve a broadcast and its status.
 
 ### `broadcasts.send(broadcastId: string, body?: SendBroadcastRequest, options?: IdempotentRequestOptions)`
 
-Send a broadcast now or schedule it.
+Sends a broadcast to its audience right away, or schedules it for a later date. The request returns as soon as the send is accepted.
 
 - **HTTP**: `POST /broadcasts/{broadcastId}/send`
 - **Returns**: `SendBroadcastResponse`
@@ -328,7 +329,7 @@ Send a broadcast now or schedule it.
 
 ### `broadcasts.update(broadcastId: string, body: UpdateBroadcastRequest, options?: RequestOptions)`
 
-Edit a draft or scheduled broadcast.
+Changes the sender, name, subject, template, audience or personalization of a draft or scheduled broadcast, or moves a scheduled one back to draft.
 
 - **HTTP**: `PATCH /broadcasts/{broadcastId}`
 - **Returns**: `IdResponse`
@@ -357,7 +358,7 @@ Edit a draft or scheduled broadcast.
 
 ### `broadcasts.recipients.list(broadcastId: string, query?: CursorPageParams, options?: RequestOptions)`
 
-List the recipients of a broadcast.
+Lists who a broadcast was sent to and what happened to each message, newest first, so you can follow delivery once the broadcast goes out.
 
 - **HTTP**: `GET /broadcasts/{broadcastId}/recipients`
 - **Returns**: `CursorPage<BroadcastRecipientsResponseItem>`
@@ -377,7 +378,7 @@ List the recipients of a broadcast.
 
 ### `contactProperties.create(body: CreateContactPropertyRequest, options?: RequestOptions)`
 
-Create a contact property.
+Creates a contact property, such as a plan or a first name, to store on your contacts and use in your templates. Its name and type are final.
 
 - **HTTP**: `POST /contact-properties`
 - **Returns**: `ContactPropertyResponse`
@@ -405,7 +406,7 @@ Create a contact property.
 
 ### `contactProperties.delete(contactPropertyId: string, options?: RequestOptions)`
 
-Delete a contact property.
+Deletes a contact property you no longer use. Refused while a contact still has a value for it, so clear those values from your contacts first.
 
 - **HTTP**: `DELETE /contact-properties/{contactPropertyId}`
 - **Returns**: `IdResponse`
@@ -418,7 +419,7 @@ Delete a contact property.
 
 ### `contactProperties.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization contact properties.
+Lists the contact properties of your organization: the fields you store on each contact to personalize your broadcasts, newest first.
 
 - **HTTP**: `GET /contact-properties`
 - **Returns**: `CursorPage<ContactPropertiesResponseItem>`
@@ -438,7 +439,7 @@ List the organization contact properties.
 
 ### `contactProperties.retrieve(contactPropertyId: string, options?: RequestOptions)`
 
-Retrieve one contact property.
+Retrieves a contact property with its name, its type, its description and the default value that new contacts get when they do not set it.
 
 - **HTTP**: `GET /contact-properties/{contactPropertyId}`
 - **Returns**: `ContactPropertyResponse`
@@ -457,7 +458,7 @@ Retrieve one contact property.
 
 ### `contactProperties.update(contactPropertyId: string, body: UpdateContactPropertyRequest, options?: RequestOptions)`
 
-Update a contact property.
+Changes the description or the default value of a contact property. Its name and its type are set when you create it and cannot change.
 
 - **HTTP**: `PATCH /contact-properties/{contactPropertyId}`
 - **Returns**: `IdResponse`
@@ -479,7 +480,7 @@ Update a contact property.
 
 ### `contacts.create(body: CreateContactRequest, options?: RequestOptions)`
 
-Create a contact.
+Adds a contact to your audience from an email address, with optional property values to personalize your broadcasts. Each address is unique.
 
 - **HTTP**: `POST /contacts`
 - **Returns**: `ContactResponse`
@@ -503,7 +504,7 @@ Create a contact.
 
 ### `contacts.delete(contactId: string, options?: RequestOptions)`
 
-Delete a contact.
+Removes a contact from your audience for good. Past broadcasts keep its address in their recipient list until your retention window ends.
 
 - **HTTP**: `DELETE /contacts/{contactId}`
 - **Returns**: `IdResponse`
@@ -516,7 +517,7 @@ Delete a contact.
 
 ### `contacts.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization contacts.
+Lists the contacts of your organization, newest first, with their email address and dates. Retrieve a contact to read its property values.
 
 - **HTTP**: `GET /contacts`
 - **Returns**: `CursorPage<ContactsResponseItem>`
@@ -533,7 +534,7 @@ List the organization contacts.
 
 ### `contacts.retrieve(contactId: string, options?: RequestOptions)`
 
-Retrieve one contact.
+Retrieves a contact with its email address, the dates it was added and last changed, and the property values used to personalize your broadcasts.
 
 - **HTTP**: `GET /contacts/{contactId}`
 - **Returns**: `ContactResponse`
@@ -550,7 +551,7 @@ Retrieve one contact.
 
 ### `contacts.update(contactId: string, body: UpdateContactRequest, options?: RequestOptions)`
 
-Update a contact's properties.
+Changes the property values of a contact, or removes one with a null value. The email address of a contact cannot change after it is added.
 
 - **HTTP**: `PATCH /contacts/{contactId}`
 - **Returns**: `IdResponse`
@@ -568,11 +569,118 @@ Update a contact's properties.
 | ----- | ---- | ----------- |
 | `id` | `string` | The id of the resource. |
 
+## contacts.imports
+
+### `contacts.imports.create(body: CreateContactImportRequest, options?: IdempotentRequestOptions)`
+
+Starts a contact import from a CSV file and returns where to upload it. Post the upload form fields, then the file of up to 20 MB, before the link expires.
+
+- **HTTP**: `POST /contacts/imports`
+- **Returns**: `CreateContactImportResponse`
+
+**CreateContactImportRequest**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `onConflict?` | `'upsert' \| 'skip'` | What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip). Defaults to upsert. |
+| `format?` | `'csv'` | The file format. Defaults to csv. |
+| `declaredFileSize?` | `number` | The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file. |
+| `columnMapping?` | `Record<string, { type: 'email' } \| { type: 'unsubscribed' } \| { type: 'property'; name: string }>` | Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored. |
+| `segments?` | `Array<ContactImportSegment>` | Segments every imported contact is added to, at most 25. Duplicates are collapsed. |
+| `topics?` | `Array<ContactImportTopic>` | Topic states applied to every imported contact, at most 25. Identical entries are collapsed; a topic listed with two states is refused. |
+
+**CreateContactImportResponse**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `string` | The id of the contact import. |
+| `status` | `ContactImportStatus` | The lifecycle state of the import. |
+| `failureReason` | `'invalid_format' \| 'file_too_large' \| 'processing_timeout' \| null` | Why the import failed. |
+| `onConflict` | `'upsert' \| 'skip'` | What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip). |
+| `format` | `'csv'` | The file format. |
+| `declaredFileSize` | `number \| null` | The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file. |
+| `columnMapping` | `Record<string, { type: 'email' } \| { type: 'unsubscribed' } \| { type: 'property'; name: string }> \| null` | Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored. |
+| `segments` | `Array<ContactImportSegment>` |  |
+| `topics` | `Array<ContactImportTopic>` |  |
+| `file` | `ContactImportFile \| null` | The received file. Null until processing starts. |
+| `rows` | `ContactImportRows` |  |
+| `unresolvedReferences` | `Array<{ type: 'segment'; id: string } \| { type: 'topic'; id: string } \| { type: 'property'; name: string }>` | Requested segments, topics or properties that no longer existed while the import was processed. They were skipped. |
+| `initiator` | `ContactImportInitiator` | Who created the import. |
+| `consentConfirmedAt` | `string \| null` | When consent for the imported contacts was confirmed. |
+| `processingStartedAt` | `string \| null` | When processing started. |
+| `finishedAt` | `string \| null` | When the import reached its final state. |
+| `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
+| `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
+| `uploadUrl` | `string` | Where to post the file, as a multipart form. |
+| `uploadFormFields` | `Record<string, string>` | Form fields to post before the file, unchanged. The file must be the last field. |
+| `expiresAt` | `string` | After this time the upload is refused. |
+
+### `contacts.imports.list(query?: CursorPageParams, options?: RequestOptions)`
+
+Lists your contact imports, most recent first, with the status, the file and how many rows were added, updated, skipped or failed in each.
+
+- **HTTP**: `GET /contacts/imports`
+- **Returns**: `CursorPage<ContactImportsResponseItem>`
+- **Paginated**: yes
+
+**ContactImportsResponseItem**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `string` | The id of the contact import. |
+| `status` | `ContactImportStatus` | The lifecycle state of the import. |
+| `failureReason` | `'invalid_format' \| 'file_too_large' \| 'processing_timeout' \| null` | Why the import failed. |
+| `onConflict` | `'upsert' \| 'skip'` | What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip). |
+| `format` | `'csv'` | The file format. |
+| `declaredFileSize` | `number \| null` | The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file. |
+| `columnMapping` | `Record<string, { type: 'email' } \| { type: 'unsubscribed' } \| { type: 'property'; name: string }> \| null` | Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored. |
+| `segments` | `Array<ContactImportSegment>` |  |
+| `topics` | `Array<ContactImportTopic>` |  |
+| `file` | `ContactImportFile \| null` | The received file. Null until processing starts. |
+| `rows` | `ContactImportRows` |  |
+| `unresolvedReferences` | `Array<{ type: 'segment'; id: string } \| { type: 'topic'; id: string } \| { type: 'property'; name: string }>` | Requested segments, topics or properties that no longer existed while the import was processed. They were skipped. |
+| `initiator` | `ContactImportInitiator` | Who created the import. |
+| `consentConfirmedAt` | `string \| null` | When consent for the imported contacts was confirmed. |
+| `processingStartedAt` | `string \| null` | When processing started. |
+| `finishedAt` | `string \| null` | When the import reached its final state. |
+| `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
+| `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
+
+### `contacts.imports.retrieve(importId: string, options?: RequestOptions)`
+
+Retrieves a contact import to follow its progress: its status, its file, and how many rows were added, updated, skipped or failed.
+
+- **HTTP**: `GET /contacts/imports/{importId}`
+- **Returns**: `ContactImportResponse`
+
+**ContactImportResponse**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `string` | The id of the contact import. |
+| `status` | `ContactImportStatus` | The lifecycle state of the import. |
+| `failureReason` | `'invalid_format' \| 'file_too_large' \| 'processing_timeout' \| null` | Why the import failed. |
+| `onConflict` | `'upsert' \| 'skip'` | What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip). |
+| `format` | `'csv'` | The file format. |
+| `declaredFileSize` | `number \| null` | The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file. |
+| `columnMapping` | `Record<string, { type: 'email' } \| { type: 'unsubscribed' } \| { type: 'property'; name: string }> \| null` | Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored. |
+| `segments` | `Array<ContactImportSegment>` |  |
+| `topics` | `Array<ContactImportTopic>` |  |
+| `file` | `ContactImportFile \| null` | The received file. Null until processing starts. |
+| `rows` | `ContactImportRows` |  |
+| `unresolvedReferences` | `Array<{ type: 'segment'; id: string } \| { type: 'topic'; id: string } \| { type: 'property'; name: string }>` | Requested segments, topics or properties that no longer existed while the import was processed. They were skipped. |
+| `initiator` | `ContactImportInitiator` | Who created the import. |
+| `consentConfirmedAt` | `string \| null` | When consent for the imported contacts was confirmed. |
+| `processingStartedAt` | `string \| null` | When processing started. |
+| `finishedAt` | `string \| null` | When the import reached its final state. |
+| `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
+| `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
+
 ## contacts.segments
 
 ### `contacts.segments.add(contactId: string, segmentId: string, options?: RequestOptions)`
 
-Add a contact to a segment. Idempotent.
+Adds a contact to a segment so the broadcasts sent to that segment reach it. Adding a contact that is already a member changes nothing.
 
 - **HTTP**: `POST /contacts/{contactId}/segments/{segmentId}`
 - **Returns**: `ContactSegmentMembershipResponse`
@@ -587,7 +695,7 @@ Add a contact to a segment. Idempotent.
 
 ### `contacts.segments.list(contactId: string, options?: RequestOptions)`
 
-List a contact's segments.
+Lists every segment a contact belongs to, with the date it was added to each one, to see which segment broadcasts can reach the contact.
 
 - **HTTP**: `GET /contacts/{contactId}/segments`
 - **Returns**: `ContactSegmentsResponse`
@@ -601,7 +709,7 @@ List a contact's segments.
 
 ### `contacts.segments.remove(contactId: string, segmentId: string, options?: RequestOptions)`
 
-Remove a contact from a segment.
+Removes a contact from a segment, so the broadcasts sent to that segment no longer reach it. The contact and the segment are both kept.
 
 - **HTTP**: `DELETE /contacts/{contactId}/segments/{segmentId}`
 - **Returns**: `ContactSegmentMembershipIdResponse`
@@ -615,7 +723,7 @@ Remove a contact from a segment.
 
 ### `contacts.segments.retrieve(contactId: string, segmentId: string, options?: RequestOptions)`
 
-Check if a contact is in a segment.
+Checks whether a contact belongs to a segment. Returns the date the contact was added, or a not found error when it is not a member.
 
 - **HTTP**: `GET /contacts/{contactId}/segments/{segmentId}`
 - **Returns**: `ContactSegmentMembershipResponse`
@@ -632,7 +740,7 @@ Check if a contact is in a segment.
 
 ### `contacts.topics.list(contactId: string, options?: RequestOptions)`
 
-List a contact's subscription state per topic.
+Lists every topic of your organization with whether a contact is subscribed to it, so you can show or manage its email preferences.
 
 - **HTTP**: `GET /contacts/{contactId}/topics`
 - **Returns**: `ContactTopicMembershipsResponse`
@@ -647,7 +755,7 @@ List a contact's subscription state per topic.
 
 ### `contacts.topics.update(contactId: string, topicId: string, body: SetContactTopicMembershipRequest, options?: RequestOptions)`
 
-Subscribe or unsubscribe a contact from a topic.
+Subscribes a contact to a topic, or unsubscribes it. Broadcasts sent under a topic skip the contacts who unsubscribed from that topic.
 
 - **HTTP**: `PUT /contacts/{contactId}/topics/{topicId}`
 - **Returns**: `SetContactTopicMembershipResponse`
@@ -802,7 +910,7 @@ Cancels a scheduled email before it is sent and returns its id with status cance
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `id` | `string` | The id of the email |
-| `status` | `EmailStatus` | The status of the email. |
+| `status` | `EmailStatus` | The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. |
 
 ### `emails.list(query?: CursorPageParams, options?: RequestOptions)`
 
@@ -820,7 +928,7 @@ Lists your emails newest first with cursor pagination, up to 30 per page. Each i
 | `from` | `string` | The e-mail address of the sender |
 | `to` | `Array<string> \| string` | The primary recipient(s) of the email |
 | `subject` | `string` | The subject of the e-mail |
-| `status` | `EmailStatus` | The status of the email. |
+| `status` | `EmailStatus` | The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. |
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 | `scheduledAt?` | `string` | The date at which the email is scheduled to be sent |
 
@@ -843,7 +951,7 @@ Returns a single email by id with its delivery status, status reason, recipients
 | `to` | `Array<string> \| string` | The primary recipient(s) of the email |
 | `cc?` | `Array<string> \| string` | The carbon copy recipient(s) of the email |
 | `bcc?` | `Array<string> \| string` | The blind carbon copy recipient(s) of the email |
-| `status` | `EmailStatus` | The status of the email. |
+| `status` | `EmailStatus` | The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. |
 | `statusReason?` | `Record<string, unknown>` | May provide more informations about the status |
 | `subject` | `string` | The subject of the e-mail |
 | `replyTo?` | `Array<string> \| string` | The email address where replies should be sent. If a recipient replies, the response will go to this address instead of the sender's email address |
@@ -852,6 +960,8 @@ Returns a single email by id with its delivery status, status reason, recipients
 | `attachments?` | `Array<{ filename?: string; contentType?: string; size?: number }>` | The attachements |
 | `variables?` | `Record<string, string \| number \| boolean \| null>` | The variables for the template |
 | `scheduledAt?` | `string` | The date at which the email is scheduled to be sent |
+| `templateId?` | `string` | The template the email was sent from |
+| `templateVersionId?` | `string` | The template content version the email was sent from |
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 
 ### `emails.send(body: CreateEmailRequest, options?: IdempotentRequestOptions)`
@@ -870,7 +980,8 @@ Send transactional emails through Nuntly platform. It supports HTML and plain-te
 | `cc?` | `Array<string> \| string` | The carbon copy recipient(s) of the email |
 | `bcc?` | `Array<string> \| string` | The blind carbon copy recipient(s) of the email |
 | `replyTo?` | `Array<string> \| string` | The email address where replies should be sent. If a recipient replies, the response will go to this address instead of the sender's email address |
-| `subject` | `string` | The subject of the e-mail |
+| `subject?` | `string` | The subject of the e-mail |
+| `template?` | `string` | The id or the alias of a transactional template to send. The subject then becomes optional. |
 | `text?` | `string` | The plaintext version of the email |
 | `html?` | `string` | The HTML version of the email |
 | `headers?` | `Record<string, string>` | The headers to add to the email |
@@ -884,7 +995,7 @@ Send transactional emails through Nuntly platform. It supports HTML and plain-te
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `id` | `string` | The id of the email |
-| `status` | `EmailStatus` | The status of the email. |
+| `status` | `EmailStatus` | The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. |
 
 ## emails.bulk
 
@@ -1502,7 +1613,7 @@ Returns the daily and monthly email usage of the organization, with each limit, 
 
 ### `segments.create(body: CreateSegmentRequest, options?: RequestOptions)`
 
-Create an organization-level static segment.
+Creates a segment, a named group of contacts such as beta users or VIP customers. Add contacts to it, then send a broadcast to that group only.
 
 - **HTTP**: `POST /segments`
 - **Returns**: `SegmentResponse`
@@ -1524,7 +1635,7 @@ Create an organization-level static segment.
 
 ### `segments.delete(segmentId: string, options?: RequestOptions)`
 
-Delete a segment.
+Deletes a segment and empties it, without deleting its contacts. Refused until every broadcast that targets the segment is sent or failed.
 
 - **HTTP**: `DELETE /segments/{segmentId}`
 - **Returns**: `IdResponse`
@@ -1537,7 +1648,7 @@ Delete a segment.
 
 ### `segments.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization segments.
+Lists the segments of your organization, newest first. A segment lets a broadcast reach one group of contacts instead of your whole audience.
 
 - **HTTP**: `GET /segments`
 - **Returns**: `CursorPage<SegmentsResponseItem>`
@@ -1554,7 +1665,7 @@ List the organization segments.
 
 ### `segments.retrieve(segmentId: string, options?: RequestOptions)`
 
-Retrieve one segment.
+Retrieves a segment with its name and the dates it was created and last changed. List its members to see which contacts a broadcast would reach.
 
 - **HTTP**: `GET /segments/{segmentId}`
 - **Returns**: `SegmentResponse`
@@ -1570,7 +1681,7 @@ Retrieve one segment.
 
 ### `segments.update(segmentId: string, body: UpdateSegmentRequest, options?: RequestOptions)`
 
-Rename a segment.
+Renames a segment. Each segment name is unique in your organization, so a name already used by another segment is refused. Its members are kept.
 
 - **HTTP**: `PATCH /segments/{segmentId}`
 - **Returns**: `IdResponse`
@@ -1591,7 +1702,7 @@ Rename a segment.
 
 ### `segments.members.list(segmentId: string, query?: CursorPageParams, options?: RequestOptions)`
 
-List the members of a segment.
+Lists the contacts in a segment, most recently added first. These are the contacts a broadcast sent to this segment will reach.
 
 - **HTTP**: `GET /segments/{segmentId}/members`
 - **Returns**: `CursorPage<SegmentMembersResponseItem>`
@@ -1608,7 +1719,7 @@ List the members of a segment.
 
 ### `templates.create(body: CreateTemplateRequest, options?: RequestOptions)`
 
-Create a template.
+Creates a template for a broadcast or a transactional email, with a name and an optional alias. Write its content as versions, then publish one.
 
 - **HTTP**: `POST /templates`
 - **Returns**: `TemplateResponse`
@@ -1618,6 +1729,8 @@ Create a template.
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `name` | `string` | A name for the template, shown only to your team. |
+| `type?` | `'transactional' \| 'broadcast'` | What the template is sent as. |
+| `alias?` | `string` | A unique name within the organization, usable in place of the template id. |
 
 **TemplateResponse**
 
@@ -1626,12 +1739,14 @@ Create a template.
 | `id` | `string` | The id of the template. |
 | `name` | `string` | A name for the template, shown only to your team. |
 | `status` | `'draft' \| 'published'` | The lifecycle state of the template. |
+| `type` | `'transactional' \| 'broadcast'` | What the template is sent as. |
+| `alias?` | `string` | A unique name within the organization, usable in place of the template id. |
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 | `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
 
 ### `templates.delete(templateId: string, options?: RequestOptions)`
 
-Delete a template and its versions.
+Deletes a template and all its versions. Refused once any broadcast, sent ones included, uses the template or one of its versions.
 
 - **HTTP**: `DELETE /templates/{templateId}`
 - **Returns**: `IdResponse`
@@ -1644,7 +1759,7 @@ Delete a template and its versions.
 
 ### `templates.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization templates.
+Lists the templates of your organization, newest first, with their name, type, alias and whether a version has been published yet.
 
 - **HTTP**: `GET /templates`
 - **Returns**: `CursorPage<TemplatesResponseItem>`
@@ -1657,12 +1772,14 @@ List the organization templates.
 | `id` | `string` | The id of the template. |
 | `name` | `string` | A name for the template, shown only to your team. |
 | `status` | `'draft' \| 'published'` | The lifecycle state of the template. |
+| `type` | `'transactional' \| 'broadcast'` | What the template is sent as. |
+| `alias?` | `string` | A unique name within the organization, usable in place of the template id. |
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 | `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
 
 ### `templates.retrieve(templateId: string, options?: RequestOptions)`
 
-Retrieve one template.
+Retrieves a template with its name, its type, broadcast or transactional, its optional alias, and whether a version has been published yet.
 
 - **HTTP**: `GET /templates/{templateId}`
 - **Returns**: `TemplateResponse`
@@ -1674,12 +1791,14 @@ Retrieve one template.
 | `id` | `string` | The id of the template. |
 | `name` | `string` | A name for the template, shown only to your team. |
 | `status` | `'draft' \| 'published'` | The lifecycle state of the template. |
+| `type` | `'transactional' \| 'broadcast'` | What the template is sent as. |
+| `alias?` | `string` | A unique name within the organization, usable in place of the template id. |
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 | `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
 
 ### `templates.update(templateId: string, body: UpdateTemplateRequest, options?: RequestOptions)`
 
-Rename a template.
+Renames a template, or sets, changes or removes the alias you use to send it. An alias already used by another template is refused.
 
 - **HTTP**: `PATCH /templates/{templateId}`
 - **Returns**: `IdResponse`
@@ -1689,6 +1808,7 @@ Rename a template.
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `name?` | `string` | A name for the template, shown only to your team. |
+| `alias?` | `string \| null` | Set to null to remove the alias. |
 
 **IdResponse**
 
@@ -1700,7 +1820,7 @@ Rename a template.
 
 ### `templates.versions.create(templateId: string, body: CreateTemplateVersionRequest, options?: RequestOptions)`
 
-Create a draft version of a template.
+Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready.
 
 - **HTTP**: `POST /templates/{templateId}/versions`
 - **Returns**: `TemplateVersionResponse`
@@ -1729,7 +1849,7 @@ Create a draft version of a template.
 
 ### `templates.versions.list(templateId: string, query?: CursorPageParams, options?: RequestOptions)`
 
-List the versions of a template.
+Lists the versions of a template, newest first, to compare drafts with the published version and see when each one was published.
 
 - **HTTP**: `GET /templates/{templateId}/versions`
 - **Returns**: `CursorPage<TemplateVersionsResponseItem>`
@@ -1750,7 +1870,7 @@ List the versions of a template.
 
 ### `templates.versions.publish(templateId: string, versionId: string, options?: RequestOptions)`
 
-Publish a draft template version.
+Publishes a draft version so new broadcasts and new sends of the template use it. Its content is checked first, and a version that fails is refused.
 
 - **HTTP**: `PATCH /templates/{templateId}/versions/{versionId}/publish`
 - **Returns**: `TemplateVersionIdResponse`
@@ -1764,7 +1884,7 @@ Publish a draft template version.
 
 ### `templates.versions.retrieve(templateId: string, versionId: string, options?: RequestOptions)`
 
-Retrieve one content version.
+Retrieves a template version with its subject, its status, its variables and the date it was published. Download its HTML and text separately.
 
 - **HTTP**: `GET /templates/{templateId}/versions/{versionId}`
 - **Returns**: `TemplateVersionResponse`
@@ -1786,7 +1906,7 @@ Retrieve one content version.
 
 ### `templates.versions.content.retrieve(templateId: string, versionId: string, options?: RequestOptions)`
 
-Get download links for a version's HTML and text.
+Gives temporary links to download the HTML and text content of a template version, with the time each link expires or why it is missing.
 
 - **HTTP**: `GET /templates/{templateId}/versions/{versionId}/content`
 - **Returns**: `TemplateVersionContentResponse`
@@ -1877,7 +1997,7 @@ Lists the messages in a thread in chronological order, oldest first, with cursor
 
 ### `topics.create(body: CreateTopicRequest, options?: RequestOptions)`
 
-Create a topic.
+Creates a topic, such as a newsletter or product updates, that contacts can unsubscribe from without leaving your other emails. All start subscribed.
 
 - **HTTP**: `POST /topics`
 - **Returns**: `TopicResponse`
@@ -1899,7 +2019,7 @@ Create a topic.
 
 ### `topics.delete(topicId: string, options?: RequestOptions)`
 
-Delete a topic.
+Deletes a topic. Refused while a contact is unsubscribed from it, or until every broadcast that uses the topic is sent or failed.
 
 - **HTTP**: `DELETE /topics/{topicId}`
 - **Returns**: `IdResponse`
@@ -1912,7 +2032,7 @@ Delete a topic.
 
 ### `topics.list(query?: CursorPageParams, options?: RequestOptions)`
 
-List the organization topics.
+Lists your topics, newest first. Topics let contacts unsubscribe from one kind of email, such as a newsletter, and keep getting the others.
 
 - **HTTP**: `GET /topics`
 - **Returns**: `CursorPage<TopicsResponseItem>`
@@ -1929,7 +2049,7 @@ List the organization topics.
 
 ### `topics.retrieve(topicId: string, options?: RequestOptions)`
 
-Retrieve one topic.
+Retrieves a topic with its name and the dates it was created and last changed. List its memberships to see who unsubscribed from it.
 
 - **HTTP**: `GET /topics/{topicId}`
 - **Returns**: `TopicResponse`
@@ -1945,7 +2065,7 @@ Retrieve one topic.
 
 ### `topics.update(topicId: string, body: UpdateTopicRequest, options?: RequestOptions)`
 
-Rename a topic.
+Renames a topic. Each topic name is unique in your organization, so a name already used by another topic is refused. Subscriptions are kept.
 
 - **HTTP**: `PATCH /topics/{topicId}`
 - **Returns**: `IdResponse`
@@ -1966,7 +2086,7 @@ Rename a topic.
 
 ### `topics.memberships.list(topicId: string, query?: CursorPageParams, options?: RequestOptions)`
 
-List a topic's explicit membership records only. A contact without one is subscribed by default.
+Lists the contacts with a subscription state set for a topic, subscribed or unsubscribed. Every other contact is subscribed to the topic by default.
 
 - **HTTP**: `GET /topics/{topicId}/memberships`
 - **Returns**: `CursorPage<TopicMembershipsResponseItem>`
@@ -1995,7 +2115,7 @@ Registers an HTTPS endpoint to receive the event types you subscribe to. The res
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `name?` | `string` | The name of the webhook |
-| `endpointUrl` | `string` | The endpoint URL of the webhook |
+| `endpointUrl` | `string` | The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot. |
 | `status?` | `'enabled' \| 'disabled'` | The status of the webhook. |
 | `events` | `Array<WebhookEventType>` | The event types to subscribe to |
 
@@ -2079,7 +2199,7 @@ Updates the name, URL, event types, or status of a webhook, or rotates its signi
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `name?` | `string` | The name of the webhook |
-| `endpointUrl?` | `string` | The endpoint URL of the webhook |
+| `endpointUrl?` | `string` | The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot. |
 | `events?` | `Array<WebhookEventType>` | The event types to subscribe to |
 | `status?` | `'enabled' \| 'disabled'` | The status of the webhook. |
 | `rotateSecret?` | `boolean` | If true, a new signing secret will be generated |
@@ -2124,7 +2244,7 @@ Queues a new delivery of a past webhook event to the endpoint. The request is ac
 
 ### `webhooks.events.deliveries.list(id: string, eventId: string, options?: RequestOptions)`
 
-Lists the delivery attempts of a webhook event to an endpoint, with the status, HTTP response code, response data, and delivery time of each attempt.
+Lists the delivery attempts of a webhook event to an endpoint, with the status, code (HTTP status or a reason such as `dns_error`) and response of each.
 
 - **HTTP**: `GET /webhooks/{id}/events/{eventId}/deliveries`
 - **Returns**: `WebhookEventDeliveriesResponse`

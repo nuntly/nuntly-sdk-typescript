@@ -7,7 +7,7 @@ import type { TemplateVersionContentResponse } from '../../../types.js';
  */
 export class TemplatesVersionsContent extends Resource {
   /**
-   * Get download links for a version's HTML and text.
+   * Gives temporary links to download the HTML and text content of a template version, with the time each link expires or why it is missing.
    *
    * GET /templates/{templateId}/versions/{versionId}/content
    * @param templateId - string
