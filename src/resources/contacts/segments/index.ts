@@ -11,7 +11,7 @@ import type {
  */
 export class ContactsSegments extends Resource {
   /**
-   * Add a contact to a segment. Idempotent.
+   * Adds a contact to a segment so the broadcasts sent to that segment reach it. Adding a contact that is already a member changes nothing.
    *
    * POST /contacts/{contactId}/segments/{segmentId}
    * @param contactId - string
@@ -30,7 +30,7 @@ export class ContactsSegments extends Resource {
   }
 
   /**
-   * List a contact's segments.
+   * Lists every segment a contact belongs to, with the date it was added to each one, to see which segment broadcasts can reach the contact.
    *
    * GET /contacts/{contactId}/segments
    * @param contactId - string
@@ -48,7 +48,7 @@ export class ContactsSegments extends Resource {
   }
 
   /**
-   * Remove a contact from a segment.
+   * Removes a contact from a segment, so the broadcasts sent to that segment no longer reach it. The contact and the segment are both kept.
    *
    * DELETE /contacts/{contactId}/segments/{segmentId}
    * @param contactId - string
@@ -71,7 +71,7 @@ export class ContactsSegments extends Resource {
   }
 
   /**
-   * Check if a contact is in a segment.
+   * Checks whether a contact belongs to a segment. Returns the date the contact was added, or a not found error when it is not a member.
    *
    * GET /contacts/{contactId}/segments/{segmentId}
    * @param contactId - string

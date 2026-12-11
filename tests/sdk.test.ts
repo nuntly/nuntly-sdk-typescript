@@ -2,7 +2,13 @@ import { afterEach, describe, expect, it } from 'bun:test';
 import { getEventListeners } from 'node:events';
 import { type AddressInfo, createServer, type Server } from 'node:net';
 import { rejectWithCallError } from '../src/core/client';
-import type { CreateDomainRequest, CreateEmailRequest, ErrorContext, ReplyMessageRequest } from '../src/index';
+import type {
+  CreateDomainRequest,
+  CreateEmailRequest,
+  DomainEventData,
+  ErrorContext,
+  ReplyMessageRequest,
+} from '../src/index';
 import {
   APIConnectionError,
   APIConnectionTimeoutError,
@@ -585,6 +591,39 @@ describe('Webhook verification', () => {
     if (event.type === 'email.delivered') {
       expect(event.data.delivery.recipients).toContain('user@example.com');
     }
+  });
+
+  it('narrows a domain event on its type to the domain snapshot', async () => {
+    const domainPayload = JSON.stringify({
+      id: 'evt_3',
+      createdAt: '2026-03-29T00:00:02.000Z',
+      type: 'domain.updated',
+      data: {
+        id: 'dns_1',
+        name: 'example.com',
+        createdAt: '2026-03-28T00:00:00.000Z',
+        status: 'success',
+        region: 'eu-west-1',
+        statusAt: '2026-03-28T00:05:00.000Z',
+        sending: true,
+        receiving: false,
+        sendingStatus: 'paused',
+        sendingStatusAt: '2026-03-29T00:00:01.000Z',
+        receivingStatus: 'disabled',
+        receivingStatusAt: '2026-03-28T00:00:00.000Z',
+        openTracking: false,
+        clickTracking: true,
+        records: [],
+        orgId: 'org_1',
+      },
+    });
+    const header = await buildHeader(domainPayload, secret);
+    const event = await verifyWebhook(domainPayload, header, secret);
+    expect(event.type).toBe('domain.updated');
+    if (event.type !== 'domain.updated') return;
+    const data: DomainEventData = event.data;
+    expect(data.sendingStatus).toBe('paused');
+    expect(data.orgId).toBe('org_1');
   });
 
   it('returns a payload of a type no webhook subscribes to as parsed', async () => {

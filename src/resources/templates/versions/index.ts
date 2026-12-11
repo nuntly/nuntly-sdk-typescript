@@ -28,7 +28,7 @@ export class TemplatesVersions extends Resource {
   }
 
   /**
-   * Create a draft version of a template.
+   * Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready.
    *
    * POST /templates/{templateId}/versions
    * @param templateId - string
@@ -52,7 +52,7 @@ export class TemplatesVersions extends Resource {
   }
 
   /**
-   * List the versions of a template.
+   * Lists the versions of a template, newest first, to compare drafts with the published version and see when each one was published.
    *
    * GET /templates/{templateId}/versions
    * @param templateId - string
@@ -74,7 +74,7 @@ export class TemplatesVersions extends Resource {
   }
 
   /**
-   * Publish a draft template version.
+   * Publishes a draft version so new broadcasts and new sends of the template use it. Its content is checked first, and a version that fails is refused.
    *
    * PATCH /templates/{templateId}/versions/{versionId}/publish
    * @param templateId - string
@@ -93,7 +93,7 @@ export class TemplatesVersions extends Resource {
   }
 
   /**
-   * Retrieve one content version.
+   * Retrieves a template version with its subject, its status, its variables and the date it was published. Download its HTML and text separately.
    *
    * GET /templates/{templateId}/versions/{versionId}
    * @param templateId - string

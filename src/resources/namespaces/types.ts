@@ -49,18 +49,7 @@ export interface NamespacesQuery {
 }
 
 /** A single item from NamespacesResponse. */
-export interface NamespacesResponseItem {
-  /** The id of the namespace */
-  id: string;
-  /** Date at which the object was created (ISO 8601 format) */
-  createdAt: string;
-  /** Date at which the object was updated (ISO 8601 format) */
-  updatedAt?: string;
-  /** The display name of the namespace. */
-  name: string;
-  /** The external identifier for the namespace. */
-  externalId: string | null;
-}
+export interface NamespacesResponseItem extends NamespaceResponse {}
 
 /**
  * @example

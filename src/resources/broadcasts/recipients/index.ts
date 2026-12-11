@@ -7,7 +7,7 @@ import type { BroadcastRecipientsResponseItem } from '../../types.js';
  */
 export class BroadcastsRecipients extends Resource {
   /**
-   * List the recipients of a broadcast.
+   * Lists who a broadcast was sent to and what happened to each message, newest first, so you can follow delivery once the broadcast goes out.
    *
    * GET /broadcasts/{broadcastId}/recipients
    * @param broadcastId - string

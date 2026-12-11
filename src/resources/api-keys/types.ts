@@ -12,18 +12,7 @@ export interface ApiKeyResponse {
 }
 
 /** A single item from ApiKeysResponse. */
-export interface ApiKeysResponseItem {
-  /** The id of the api key */
-  id: string;
-  /** The name of the api key */
-  name?: string;
-  /** The last 6 characters of the api key token */
-  shortToken: string;
-  /** The status for the api key */
-  status: 'enabled' | 'disabled' | 'revoked' | (string & {});
-  /** Date at which the object was created (ISO 8601 format) */
-  createdAt: string;
-}
+export interface ApiKeysResponseItem extends ApiKeyResponse {}
 
 /**
  * @example

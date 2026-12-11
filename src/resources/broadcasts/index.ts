@@ -33,7 +33,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * Create a broadcast for your contacts.
+   * Creates a draft broadcast to email your contacts: pick a sender on a verified domain, a template, a subject and an audience. Nothing is sent yet.
    *
    * POST /broadcasts
    * @param body - CreateBroadcastRequest
@@ -52,7 +52,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * Delete a draft, scheduled, or failed broadcast.
+   * Deletes a draft, scheduled or failed broadcast. A broadcast that is sending or already sent stays in your history and cannot be deleted.
    *
    * DELETE /broadcasts/{broadcastId}
    * @param broadcastId - string
@@ -70,7 +70,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * List the organization broadcasts.
+   * Lists your broadcasts, newest first, to follow what is still a draft, what is scheduled, what is sending and what has already been sent.
    *
    * GET /broadcasts
    * @param query - CursorPageParams
@@ -89,7 +89,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * Retrieve a broadcast and its status.
+   * Retrieves a broadcast to check where it stands: its status and since when, its sender, subject, template, audience and personalization values.
    *
    * GET /broadcasts/{broadcastId}
    * @param broadcastId - string
@@ -107,7 +107,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * Send a broadcast now or schedule it.
+   * Sends a broadcast to its audience right away, or schedules it for a later date. The request returns as soon as the send is accepted.
    *
    * POST /broadcasts/{broadcastId}/send
    * @param broadcastId - string
@@ -132,7 +132,7 @@ export class Broadcasts extends Resource {
   }
 
   /**
-   * Edit a draft or scheduled broadcast.
+   * Changes the sender, name, subject, template, audience or personalization of a draft or scheduled broadcast, or moves a scheduled one back to draft.
    *
    * PATCH /broadcasts/{broadcastId}
    * @param broadcastId - string

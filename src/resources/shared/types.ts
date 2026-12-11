@@ -1,3 +1,4 @@
+import type { DomainCreatedEvent, DomainDeletedEvent, DomainUpdatedEvent } from '../domains/types.js';
 import type {
   EmailBouncedEvent,
   EmailClickedEvent,
@@ -9,6 +10,7 @@ import type {
   EmailRejectedEvent,
   EmailSentEvent,
 } from '../emails/types.js';
+import type { InboxResponse } from '../inboxes/types.js';
 import type {
   MessageAgentTriggeredEvent,
   MessageReceivedEvent,
@@ -56,6 +58,48 @@ export interface ComplaintDetail {
   feedbackId: string;
   userAgent?: string;
   receivedAt?: string;
+}
+
+export interface ContactImportFile {
+  /** When the file was received. */
+  receivedAt: string;
+  /** The size of the received file, in bytes. */
+  size: number;
+  /** The SHA-256 of the file, in lowercase hexadecimal. Null until the whole file is read. */
+  sha256: string | null;
+}
+
+export interface ContactImportInitiator {
+  type: 'api_key' | 'user' | (string & {});
+  /** The id of the API key or user. Kept after it is deleted. */
+  id: string;
+}
+
+export interface ContactImportRows {
+  /** The number of data rows. Null until the file structure is checked. */
+  total: number | null;
+  /** Rows that created a contact. */
+  created: number;
+  /** Rows that updated an existing contact. */
+  updated: number;
+  /** Rows left unchanged because the contact exists and onConflict is skip. */
+  skipped: number;
+  /** Rows that wrote nothing. */
+  failed: number;
+}
+
+export interface ContactImportSegment {
+  /** The id of a segment. */
+  id: string;
+}
+
+export type ContactImportStatus = 'awaiting_upload' | 'processing' | 'completed' | 'failed' | 'expired' | 'canceled';
+
+export interface ContactImportTopic {
+  /** The id of a topic. */
+  id: string;
+  /** The subscribe/unsubscribe state. */
+  state: 'subscribed' | 'unsubscribed';
 }
 
 export interface ContactSegmentsResponseItem {
@@ -142,7 +186,10 @@ export type EventType =
   | 'message.security.flagged'
   | 'message.agent.triggered'
   | 'message.sent'
-  | 'message.rejected';
+  | 'message.rejected'
+  | 'domain.created'
+  | 'domain.updated'
+  | 'domain.deleted';
 
 export interface FailureDetail {
   error: Record<string, unknown>;
@@ -166,28 +213,7 @@ export interface InboundEventData {
 }
 
 /** A single item from InboxesResponse. */
-export interface InboxesResponseItem {
-  /** The id of the inbox */
-  id: string;
-  /** Date at which the object was created (ISO 8601 format) */
-  createdAt: string;
-  /** Date at which the object was updated (ISO 8601 format) */
-  updatedAt?: string;
-  /** The id of the domain. */
-  domainId: string;
-  /** The domain name. */
-  domainName: string;
-  /** The local-part of the email address. */
-  address: string;
-  /** The display name of the inbox. */
-  name: string | null;
-  /** The id of the namespace. */
-  namespaceId: string | null;
-  /** The display name of the namespace. */
-  namespaceName: string | null;
-  /** The AI agent identifier. */
-  agentId: string | null;
-}
+export interface InboxesResponseItem extends InboxResponse {}
 
 export interface OpenDetail {
   openedAt: string;
@@ -244,7 +270,10 @@ export type WebhookEvent =
   | MessageSecurityFlaggedEvent
   | MessageAgentTriggeredEvent
   | MessageSentEvent
-  | MessageRejectedEvent;
+  | MessageRejectedEvent
+  | DomainCreatedEvent
+  | DomainUpdatedEvent
+  | DomainDeletedEvent;
 
 export type WebhookEventType =
   | 'email.sent'
@@ -260,4 +289,7 @@ export type WebhookEventType =
   | 'message.security.flagged'
   | 'message.agent.triggered'
   | 'message.sent'
-  | 'message.rejected';
+  | 'message.rejected'
+  | 'domain.created'
+  | 'domain.updated'
+  | 'domain.deleted';

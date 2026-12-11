@@ -11,7 +11,7 @@ import type { EventType, WebhookEventType } from '../shared/types.js';
 export interface CreateWebhookRequest {
   /** The name of the webhook */
   name?: string;
-  /** The endpoint URL of the webhook */
+  /** The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot. */
   endpointUrl: string;
   /** The status of the webhook. */
   status?: 'enabled' | 'disabled';
@@ -55,7 +55,7 @@ export interface DeleteWebhookResponse {
 export interface UpdateWebhookRequest {
   /** The name of the webhook */
   name?: string;
-  /** The endpoint URL of the webhook */
+  /** The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot. */
   endpointUrl?: string;
   /** The event types to subscribe to */
   events?: Array<WebhookEventType>;

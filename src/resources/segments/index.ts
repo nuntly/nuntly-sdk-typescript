@@ -29,7 +29,7 @@ export class Segments extends Resource {
   }
 
   /**
-   * Create an organization-level static segment.
+   * Creates a segment, a named group of contacts such as beta users or VIP customers. Add contacts to it, then send a broadcast to that group only.
    *
    * POST /segments
    * @param body - CreateSegmentRequest
@@ -47,7 +47,7 @@ export class Segments extends Resource {
   }
 
   /**
-   * Delete a segment.
+   * Deletes a segment and empties it, without deleting its contacts. Refused until every broadcast that targets the segment is sent or failed.
    *
    * DELETE /segments/{segmentId}
    * @param segmentId - string
@@ -65,7 +65,7 @@ export class Segments extends Resource {
   }
 
   /**
-   * List the organization segments.
+   * Lists the segments of your organization, newest first. A segment lets a broadcast reach one group of contacts instead of your whole audience.
    *
    * GET /segments
    * @param query - CursorPageParams
@@ -84,7 +84,7 @@ export class Segments extends Resource {
   }
 
   /**
-   * Retrieve one segment.
+   * Retrieves a segment with its name and the dates it was created and last changed. List its members to see which contacts a broadcast would reach.
    *
    * GET /segments/{segmentId}
    * @param segmentId - string
@@ -102,7 +102,7 @@ export class Segments extends Resource {
   }
 
   /**
-   * Rename a segment.
+   * Renames a segment. Each segment name is unique in your organization, so a name already used by another segment is refused. Its members are kept.
    *
    * PATCH /segments/{segmentId}
    * @param segmentId - string

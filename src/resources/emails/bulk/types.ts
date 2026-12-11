@@ -5,7 +5,7 @@ export interface BulkEmailsResponse {
   emails: Array<{
     /** The id of the email */
     id: string;
-    /** The status of the email. */
+    /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
     status: EmailStatus | (string & {});
     detail?: string;
   }>;
@@ -24,6 +24,8 @@ export interface CreateBulkEmail {
   replyTo?: Array<string> | string;
   /** The subject of the e-mail */
   subject?: string;
+  /** The id or the alias of a transactional template to send. The subject then becomes optional. */
+  template?: string;
   /** The plaintext version of the email */
   text?: string;
   /** The HTML version of the email */
@@ -55,7 +57,7 @@ export interface CreateBulkEmailsResponse {
   emails: Array<{
     /** The id of the email */
     id?: string;
-    /** The status of the email. */
+    /** The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients. */
     status: EmailStatus | (string & {});
   }>;
 }
@@ -73,6 +75,8 @@ export interface CreateBulkFallback {
   replyTo?: Array<string> | string;
   /** The subject of the e-mail */
   subject?: string;
+  /** The id or the alias of a transactional template to send. The subject then becomes optional. */
+  template?: string;
   /** The plaintext version of the email */
   text?: string;
   /** The HTML version of the email */

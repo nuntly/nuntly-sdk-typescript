@@ -7,7 +7,7 @@ import type { TopicMembershipsResponseItem } from '../../types.js';
  */
 export class TopicsMemberships extends Resource {
   /**
-   * List a topic's explicit membership records only. A contact without one is subscribed by default.
+   * Lists the contacts with a subscription state set for a topic, subscribed or unsubscribed. Every other contact is subscribed to the topic by default.
    *
    * GET /topics/{topicId}/memberships
    * @param topicId - string

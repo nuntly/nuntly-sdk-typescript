@@ -11,7 +11,7 @@ import type {
  */
 export class ContactsTopics extends Resource {
   /**
-   * List a contact's subscription state per topic.
+   * Lists every topic of your organization with whether a contact is subscribed to it, so you can show or manage its email preferences.
    *
    * GET /contacts/{contactId}/topics
    * @param contactId - string
@@ -29,7 +29,7 @@ export class ContactsTopics extends Resource {
   }
 
   /**
-   * Subscribe or unsubscribe a contact from a topic.
+   * Subscribes a contact to a topic, or unsubscribes it. Broadcasts sent under a topic skip the contacts who unsubscribed from that topic.
    *
    * PUT /contacts/{contactId}/topics/{topicId}
    * @param contactId - string

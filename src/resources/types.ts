@@ -4,6 +4,7 @@ export type * from './api-keys/types.js';
 export type * from './broadcasts/recipients/types.js';
 export type * from './broadcasts/types.js';
 export type * from './contact-properties/types.js';
+export type * from './contacts/imports/types.js';
 export type * from './contacts/segments/types.js';
 export type * from './contacts/topics/types.js';
 export type * from './contacts/types.js';

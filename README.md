@@ -178,7 +178,7 @@ try {
 
     // Access the raw Response for advanced inspection
     console.log(error.rawResponse?.status);
-    console.log(error.headers.get('x-ratelimit-remaining'));
+    console.log(error.headers.get('ratelimit-remaining'));
   }
 }
 ```
@@ -285,7 +285,7 @@ const { data, response } = await nuntly.emails.retrieve('em_01ka8k8s80gvx9604cn9
 
 console.log(data.status);                          // 'delivered'
 console.log(response.headers.get('x-request-id')); // request ID
-console.log(response.headers.get('x-ratelimit-remaining'));
+console.log(response.headers.get('ratelimit-remaining'));
 ```
 
 To read the headers without the body, see [`.asResponse()`](https://nuntly.com/docs/api-reference/typescript-sdk#response-headers-without-the-body).
@@ -300,11 +300,11 @@ await nuntly.emails.send(payload, {
 });
 ```
 
-The wire header is `Idempotency-Key` (no `X-` prefix). Only the eight methods
+The wire header is `Idempotency-Key` (no `X-` prefix). Only the nine methods
 whose endpoint deduplicates by key accept `idempotencyKey` (their options type is
 `IdempotentRequestOptions`): `emails.send`, `emails.bulk.send`, `messages.reply`,
 `messages.forward`, `inboxes.messages.send`, `inboxes.create`,
-`broadcasts.create` and `broadcasts.send`. They generate a UUID v4 per call when
+`broadcasts.create`, `broadcasts.send` and `contacts.imports.create`. They generate a UUID v4 per call when
 you pass none and reuse it across that call's retries. Pass your own value to
 deduplicate across processes.
 

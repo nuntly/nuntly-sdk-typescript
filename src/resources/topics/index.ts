@@ -29,7 +29,7 @@ export class Topics extends Resource {
   }
 
   /**
-   * Create a topic.
+   * Creates a topic, such as a newsletter or product updates, that contacts can unsubscribe from without leaving your other emails. All start subscribed.
    *
    * POST /topics
    * @param body - CreateTopicRequest
@@ -47,7 +47,7 @@ export class Topics extends Resource {
   }
 
   /**
-   * Delete a topic.
+   * Deletes a topic. Refused while a contact is unsubscribed from it, or until every broadcast that uses the topic is sent or failed.
    *
    * DELETE /topics/{topicId}
    * @param topicId - string
@@ -65,7 +65,7 @@ export class Topics extends Resource {
   }
 
   /**
-   * List the organization topics.
+   * Lists your topics, newest first. Topics let contacts unsubscribe from one kind of email, such as a newsletter, and keep getting the others.
    *
    * GET /topics
    * @param query - CursorPageParams
@@ -84,7 +84,7 @@ export class Topics extends Resource {
   }
 
   /**
-   * Retrieve one topic.
+   * Retrieves a topic with its name and the dates it was created and last changed. List its memberships to see who unsubscribed from it.
    *
    * GET /topics/{topicId}
    * @param topicId - string
@@ -102,7 +102,7 @@ export class Topics extends Resource {
   }
 
   /**
-   * Rename a topic.
+   * Renames a topic. Each topic name is unique in your organization, so a name already used by another topic is refused. Subscriptions are kept.
    *
    * PATCH /topics/{topicId}
    * @param topicId - string

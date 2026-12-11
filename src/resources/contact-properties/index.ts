@@ -13,7 +13,7 @@ import type {
  */
 export class ContactProperties extends Resource {
   /**
-   * Create a contact property.
+   * Creates a contact property, such as a plan or a first name, to store on your contacts and use in your templates. Its name and type are final.
    *
    * POST /contact-properties
    * @param body - CreateContactPropertyRequest
@@ -31,7 +31,7 @@ export class ContactProperties extends Resource {
   }
 
   /**
-   * Delete a contact property.
+   * Deletes a contact property you no longer use. Refused while a contact still has a value for it, so clear those values from your contacts first.
    *
    * DELETE /contact-properties/{contactPropertyId}
    * @param contactPropertyId - string
@@ -49,7 +49,7 @@ export class ContactProperties extends Resource {
   }
 
   /**
-   * List the organization contact properties.
+   * Lists the contact properties of your organization: the fields you store on each contact to personalize your broadcasts, newest first.
    *
    * GET /contact-properties
    * @param query - CursorPageParams
@@ -68,7 +68,7 @@ export class ContactProperties extends Resource {
   }
 
   /**
-   * Retrieve one contact property.
+   * Retrieves a contact property with its name, its type, its description and the default value that new contacts get when they do not set it.
    *
    * GET /contact-properties/{contactPropertyId}
    * @param contactPropertyId - string
@@ -86,7 +86,7 @@ export class ContactProperties extends Resource {
   }
 
   /**
-   * Update a contact property.
+   * Changes the description or the default value of a contact property. Its name and its type are set when you create it and cannot change.
    *
    * PATCH /contact-properties/{contactPropertyId}
    * @param contactPropertyId - string
