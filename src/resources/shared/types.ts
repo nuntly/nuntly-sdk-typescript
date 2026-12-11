@@ -70,7 +70,7 @@ export interface ContactImportFile {
 }
 
 export interface ContactImportInitiator {
-  type: 'api_key' | 'user' | (string & {});
+  type: 'api_key' | 'user' | 'connected_app' | (string & {});
   /** The id of the API key or user. Kept after it is deleted. */
   id: string;
 }

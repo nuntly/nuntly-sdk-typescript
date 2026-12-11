@@ -1,6 +1,6 @@
 {
   "name": "@nuntly/sdk",
-  "version": "2.2.0-beta.1",
+  "version": "2.1.0",
   "description": "TypeScript SDK for the Nuntly email API: send emails, manage domains, webhooks, contacts and broadcasts, and receive inbound mail.",
   "keywords": [
     "nuntly",
