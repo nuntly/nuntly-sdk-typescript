@@ -32,6 +32,7 @@ export interface BounceDetail {
     | 'CustomTimeoutExceeded'
     | 'ContentRejected'
     | 'AttachmentRejected'
+    | 'AutoReply'
     | (string & {});
   bouncedRecipients: Array<{ email: string; action?: string; status?: string; diagnosticCode?: string }>;
   bouncedAt: string;
