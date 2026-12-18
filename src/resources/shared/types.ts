@@ -243,6 +243,36 @@ export interface Tag {
   value: string;
 }
 
+export interface TemplateRenderRefusal {
+  /** The refusal code. */
+  code:
+    | 'template_version_variable_limit_reached'
+    | 'template_version_variable_name_invalid'
+    | 'template_version_variable_duplicate'
+    | 'template_version_variable_default_type_mismatch'
+    | 'template_version_variable_default_too_large'
+    | 'template_version_subject_empty'
+    | 'template_version_html_empty'
+    | 'template_version_placeholder_unsupported'
+    | 'template_version_unsubscribe_placeholder_missing'
+    | 'template_version_too_large'
+    | 'template_version_too_many_properties'
+    | 'template_version_undeclared_variable'
+    | 'template_version_undefined_property'
+    | 'template_version_rendered_too_large'
+    | (string & {});
+  /** A short, human-readable summary of the refusal. */
+  title: string;
+  /** The part of the content the refusal applies to. */
+  part?: 'subject' | 'html' | 'text' | (string & {});
+  /** The construct as written in the content. */
+  token?: string;
+  /** The variable or contact property name the refusal applies to. */
+  name?: string;
+  /** The limit the content exceeds. */
+  limit?: number;
+}
+
 export interface VariableDeclaration {
   /** The variable name, case-sensitive. */
   name: string;
