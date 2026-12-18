@@ -10,6 +10,8 @@ import { Resource } from '../../core/index.js';
 import type {
   CreateTemplateRequest,
   IdResponse,
+  RenderTemplateRequest,
+  RenderTemplateResponse,
   TemplateResponse,
   TemplatesResponseItem,
   UpdateTemplateRequest,
@@ -81,6 +83,30 @@ export class Templates extends Resource {
       query,
       options,
     });
+  }
+
+  /**
+   * Renders content for a template with sample values, without storing it, and lists every refusal a version with that content would get. Use made-up sample values.
+   *
+   * POST /templates/{templateId}/render
+   * @param templateId - string
+   * @param body - RenderTemplateRequest
+   * @param options - RequestOptions
+   * @returns APIPromise<RenderTemplateResponse>
+   */
+  render(
+    templateId: string,
+    body: RenderTemplateRequest,
+    options?: RequestOptions,
+  ): APIPromise<RenderTemplateResponse> {
+    return this._http
+      .post<{ data: RenderTemplateResponse }>({
+        path: '/templates/{templateId}/render',
+        pathParams: { templateId },
+        body,
+        options,
+      })
+      .map((r) => r.data);
   }
 
   /**

@@ -1777,6 +1777,33 @@ Lists the templates of your organization, newest first, with their name, type, a
 | `createdAt` | `string` | Date at which the object was created (ISO 8601 format) |
 | `updatedAt` | `string` | Date at which the object was updated (ISO 8601 format) |
 
+### `templates.render(templateId: string, body: RenderTemplateRequest, options?: RequestOptions)`
+
+Renders content for a template with sample values, without storing it, and lists every refusal a version with that content would get. Use made-up sample values.
+
+- **HTTP**: `POST /templates/{templateId}/render`
+- **Returns**: `RenderTemplateResponse`
+
+**RenderTemplateRequest**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `subject` | `string` |  |
+| `html` | `string` |  |
+| `text?` | `string` | The plain-text body. |
+| `variables?` | `Array<VariableDeclaration>` | Variables the content may reference. More than 20 are listed as refusals; more than 100 make the request malformed. |
+| `sample?` | `{ variables?: Record<string, string \| number \| boolean \| null>; contact?: Record<string, string \| number \| null> }` | Made-up values to render the content with. Never stored. |
+
+**RenderTemplateResponse**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `subject?` | `string` | The rendered subject. Absent when nothing was rendered or this part could not be rendered. |
+| `html?` | `string` | The rendered HTML body. Absent when nothing was rendered or this part could not be rendered. |
+| `text?` | `string` | The rendered plain-text body, present only when a text body was submitted. Absent when nothing was rendered or this part could not be rendered. |
+| `refusals` | `Array<TemplateRenderRefusal>` | Every refusal the content would get, in order, at most 100. Empty when the content passes every check. |
+| `refusalsTruncated` | `boolean` | True when the refusal list was cut at 100 entries. |
+
 ### `templates.retrieve(templateId: string, options?: RequestOptions)`
 
 Retrieves a template with its name, its type, broadcast or transactional, its optional alias, and whether a version has been published yet.
