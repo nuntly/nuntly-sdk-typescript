@@ -1820,7 +1820,7 @@ Renames a template, or sets, changes or removes the alias you use to send it. An
 
 ### `templates.versions.create(templateId: string, body: CreateTemplateVersionRequest, options?: RequestOptions)`
 
-Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready.
+Creates a draft version of a template from a subject, HTML, optional text and variables. Unchanged content returns the latest version instead.
 
 - **HTTP**: `POST /templates/{templateId}/versions`
 - **Returns**: `TemplateVersionResponse`
